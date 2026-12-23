@@ -333,13 +333,13 @@ alter table public.home_notes enable row level security;
 
 create policy "Members manage household events" on public.household_events for all to authenticated
 using (private.is_household_member(household_id))
-with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+with check (private.is_household_member(household_id));
 create policy "Members manage household bills" on public.household_bills for all to authenticated
 using (private.is_household_member(household_id))
-with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+with check (private.is_household_member(household_id));
 create policy "Members manage household orders" on public.household_orders for all to authenticated
 using (private.is_household_member(household_id))
-with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+with check (private.is_household_member(household_id));
 create policy "Members manage household mail" on public.household_mail for all to authenticated
 using (private.is_household_member(household_id))
 with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
@@ -351,7 +351,7 @@ using (private.is_household_member(household_id))
 with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
 create policy "Members manage home notes" on public.home_notes for all to authenticated
 using (private.is_household_member(household_id))
-with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+with check (private.is_household_member(household_id));
 
 create trigger household_events_set_updated_at before update on public.household_events for each row execute function public.set_updated_at();
 create trigger household_bills_set_updated_at before update on public.household_bills for each row execute function public.set_updated_at();
