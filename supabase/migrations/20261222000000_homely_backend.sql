@@ -221,3 +221,150 @@ grant select, insert, update, delete on public.grocery_items to authenticated;
 grant select, insert, update, delete on public.household_reminders to authenticated;
 grant select, insert, update on public.sasha_conversations to authenticated;
 grant select, insert on public.sasha_messages to authenticated;
+
+
+-- Remaining Homely sections: calendar, bills, orders, mail, maintenance,
+-- laundry, and household organization. Money is tracked, never moved.
+create table if not exists public.household_events (
+  id uuid primary key default gen_random_uuid(),
+  household_id uuid not null references public.households(id) on delete cascade,
+  title text not null check (char_length(title) between 1 and 160),
+  details text,
+  location text,
+  starts_at timestamptz not null,
+  ends_at timestamptz,
+  created_by uuid not null default auth.uid() references auth.users(id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (ends_at is null or ends_at >= starts_at)
+);
+
+create table if not exists public.household_bills (
+  id uuid primary key default gen_random_uuid(),
+  household_id uuid not null references public.households(id) on delete cascade,
+  name text not null check (char_length(name) between 1 and 160),
+  amount numeric(12,2) check (amount is null or amount >= 0),
+  currency text not null default 'USD' check (currency ~ '^[A-Z]{3}$'),
+  due_at timestamptz,
+  is_paid boolean not null default false,
+  notes text,
+  created_by uuid not null default auth.uid() references auth.users(id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.household_orders (
+  id uuid primary key default gen_random_uuid(),
+  household_id uuid not null references public.households(id) on delete cascade,
+  item_name text not null check (char_length(item_name) between 1 and 160),
+  retailer text,
+  tracking_number text,
+  status text not null default 'ordered' check (status in ('ordered','shipped','delivered','return_started','returned','cancelled')),
+  return_by timestamptz,
+  notes text,
+  created_by uuid not null default auth.uid() references auth.users(id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.household_mail (
+  id uuid primary key default gen_random_uuid(),
+  household_id uuid not null references public.households(id) on delete cascade,
+  title text not null check (char_length(title) between 1 and 160),
+  sender text,
+  received_at timestamptz,
+  needs_response boolean not null default false,
+  notes text,
+  created_by uuid not null default auth.uid() references auth.users(id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.maintenance_items (
+  id uuid primary key default gen_random_uuid(),
+  household_id uuid not null references public.households(id) on delete cascade,
+  title text not null check (char_length(title) between 1 and 160),
+  details text,
+  due_at timestamptz,
+  status text not null default 'planned' check (status in ('planned','scheduled','in_progress','done')),
+  created_by uuid not null default auth.uid() references auth.users(id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.laundry_jobs (
+  id uuid primary key default gen_random_uuid(),
+  household_id uuid not null references public.households(id) on delete cascade,
+  title text not null check (char_length(title) between 1 and 160),
+  notes text,
+  scheduled_for timestamptz,
+  status text not null default 'pending' check (status in ('pending','washing','drying','folding','done')),
+  created_by uuid not null default auth.uid() references auth.users(id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.home_notes (
+  id uuid primary key default gen_random_uuid(),
+  household_id uuid not null references public.households(id) on delete cascade,
+  title text not null check (char_length(title) between 1 and 160),
+  body text,
+  room text,
+  created_by uuid not null default auth.uid() references auth.users(id),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists household_events_household_start_idx on public.household_events(household_id, starts_at);
+create index if not exists household_bills_household_due_idx on public.household_bills(household_id, due_at);
+create index if not exists household_orders_household_status_idx on public.household_orders(household_id, status);
+create index if not exists household_mail_household_received_idx on public.household_mail(household_id, received_at);
+create index if not exists maintenance_items_household_due_idx on public.maintenance_items(household_id, due_at);
+create index if not exists laundry_jobs_household_schedule_idx on public.laundry_jobs(household_id, scheduled_for);
+create index if not exists home_notes_household_room_idx on public.home_notes(household_id, room);
+
+alter table public.household_events enable row level security;
+alter table public.household_bills enable row level security;
+alter table public.household_orders enable row level security;
+alter table public.household_mail enable row level security;
+alter table public.maintenance_items enable row level security;
+alter table public.laundry_jobs enable row level security;
+alter table public.home_notes enable row level security;
+
+create policy "Members manage household events" on public.household_events for all to authenticated
+using (private.is_household_member(household_id))
+with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+create policy "Members manage household bills" on public.household_bills for all to authenticated
+using (private.is_household_member(household_id))
+with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+create policy "Members manage household orders" on public.household_orders for all to authenticated
+using (private.is_household_member(household_id))
+with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+create policy "Members manage household mail" on public.household_mail for all to authenticated
+using (private.is_household_member(household_id))
+with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+create policy "Members manage maintenance items" on public.maintenance_items for all to authenticated
+using (private.is_household_member(household_id))
+with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+create policy "Members manage laundry jobs" on public.laundry_jobs for all to authenticated
+using (private.is_household_member(household_id))
+with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+create policy "Members manage home notes" on public.home_notes for all to authenticated
+using (private.is_household_member(household_id))
+with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+
+create trigger household_events_set_updated_at before update on public.household_events for each row execute function public.set_updated_at();
+create trigger household_bills_set_updated_at before update on public.household_bills for each row execute function public.set_updated_at();
+create trigger household_orders_set_updated_at before update on public.household_orders for each row execute function public.set_updated_at();
+create trigger household_mail_set_updated_at before update on public.household_mail for each row execute function public.set_updated_at();
+create trigger maintenance_items_set_updated_at before update on public.maintenance_items for each row execute function public.set_updated_at();
+create trigger laundry_jobs_set_updated_at before update on public.laundry_jobs for each row execute function public.set_updated_at();
+create trigger home_notes_set_updated_at before update on public.home_notes for each row execute function public.set_updated_at();
+
+grant select, insert, update, delete on public.household_events to authenticated;
+grant select, insert, update, delete on public.household_bills to authenticated;
+grant select, insert, update, delete on public.household_orders to authenticated;
+grant select, insert, update, delete on public.household_mail to authenticated;
+grant select, insert, update, delete on public.maintenance_items to authenticated;
+grant select, insert, update, delete on public.laundry_jobs to authenticated;
+grant select, insert, update, delete on public.home_notes to authenticated;
