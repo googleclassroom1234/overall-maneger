@@ -1,30 +1,43 @@
 # Homely
 
-A standalone household-management app frontend. This repository is independent of SnowballzV2.
+A standalone household-management app. This repository is independent of SnowballzV2.
 
-## Preview
+## Frontend
 
-Open `index.html` in a browser, or enable GitHub Pages from the repository's **Settings → Pages** and deploy from the `main` branch / root folder.
+The current GitHub Pages frontend includes the responsive dashboard, navigation, quick-add interactions, and local demo persistence. It is still a frontend preview; it has not yet been wired to Supabase Auth or live database reads/writes.
 
-## What's included
+## Sasha backend foundation
 
-- Responsive household dashboard
-- Sidebar navigation for calendar, reminders, payments, groceries, orders and returns, mail, maintenance, laundry, responsibilities, organization, and settings
-- Quick-add modal for tasks, grocery items, and reminders
-- Working grocery list and task completion interactions
-- Local demo persistence using browser localStorage
-- Mobile navigation and toast feedback
+The repository now includes the first server-side backend foundation for **Sasha**, Homely's AI home manager:
 
-## Current status
+- Supabase SQL migration for households, membership, tasks, groceries, reminders, Sasha conversations, and message history.
+- Row Level Security policies on every exposed table.
+- Automatic private household creation when a new Supabase Auth user signs up.
+- Supabase Edge Function at `supabase/functions/sasha/index.ts`.
+- OpenAI Responses API tool calling for household data lookup and creation of tasks, grocery items, and reminders.
+- Secret templates and setup guide in `backend/SETUP.md`.
 
-This is the frontend foundation and interactive local demo. Dashboard payment, order, mail, calendar, maintenance, laundry, and organization data are currently sample/placeholder content. The app does not yet connect to Supabase or an AI provider.
+## Setup
 
-## Planned backend
+Follow [backend/SETUP.md](backend/SETUP.md). Create a **new Homely Supabase project**; do not reuse Snowballz or SnowballzV2. Apply the SQL migration, add `OPENAI_API_KEY` as an Edge Function secret, and deploy the `sasha` function.
 
-The next phase can connect a separate Supabase project for authentication, household membership, database records, and realtime updates. Any OpenAI integration should run through a server-side function; API keys must never be placed in browser JavaScript.
+## Security
 
-## Files
+- OpenAI API keys and Supabase secret keys must stay server-side.
+- The browser may use only the Supabase publishable key with RLS enabled.
+- Sasha's Edge Function authenticates the signed-in user and uses that user's JWT for database operations.
+- The first version does not make purchases, move money, send emails, delete data, or automate external websites.
 
-- `index.html` — app structure
-- `styles.css` — responsive visual system
-- `app.js` — navigation and demo interactions
+## Still to do
+
+1. Create and configure the separate Homely Supabase project.
+2. Wire the frontend to Supabase Auth and live household data.
+3. Add the Sasha chat UI and invoke the deployed Edge Function.
+4. Add approved website integrations/browser automation with explicit confirmation for consequential actions.
+
+## Repository structure
+
+- `index.html`, `styles.css`, `app.js` — frontend
+- `supabase/migrations/` — database schema and RLS
+- `supabase/functions/sasha/` — Sasha server-side AI endpoint
+- `backend/SETUP.md` — setup and deployment instructions
