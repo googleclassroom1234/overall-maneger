@@ -10,11 +10,11 @@ The current GitHub Pages frontend includes the responsive dashboard, navigation,
 
 The repository now includes the first server-side backend foundation for **Sasha**, Homely's AI home manager:
 
-- Supabase SQL migration for households, membership, tasks, groceries, reminders, Sasha conversations, and message history.
+- Supabase SQL migration for households, membership, tasks, groceries, reminders, calendar events, bill tracking, orders/returns, mail, maintenance, laundry, home organization, Sasha conversations, and message history.
 - Row Level Security policies on every exposed table.
 - Automatic private household creation when a new Supabase Auth user signs up.
 - Supabase Edge Function at `supabase/functions/sasha/index.ts`.
-- OpenAI Responses API tool calling for household data lookup and creation of tasks, grocery items, and reminders.
+- OpenAI Responses API tool calling for household data lookup and creation of household records across calendar, bills, groceries, orders, tasks, reminders, maintenance, laundry, and home organization.
 - Secret templates and setup guide in `backend/SETUP.md`.
 
 ## Setup
@@ -26,7 +26,7 @@ Follow [backend/SETUP.md](backend/SETUP.md). Create a **new Homely Supabase proj
 - OpenAI API keys and Supabase secret keys must stay server-side.
 - The browser may use only the Supabase publishable key with RLS enabled.
 - Sasha's Edge Function authenticates the signed-in user and uses that user's JWT for database operations.
-- The first version does not make purchases, move money, send emails, delete data, or automate external websites.
+- The first version does not make purchases, move money, pay bills, send emails, delete data, or automate external websites.
 
 ## Still to do
 
