@@ -1,0 +1,4 @@
+project_id = "homely"
+
+[functions.sasha]
+verify_jwt = true
