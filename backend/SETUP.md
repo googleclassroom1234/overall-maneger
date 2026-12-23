@@ -5,10 +5,10 @@ Homely is a standalone project. Do not point it at either Snowballz Supabase pro
 ## What this backend includes
 
 - Supabase Auth-backed household accounts. New signups automatically receive a private household.
-- Postgres tables for household membership, tasks, groceries, reminders, Sasha conversations, and chat history.
+- Postgres tables for household membership, tasks, groceries, reminders, calendar events, bill tracking, orders/returns, mail records, maintenance, laundry, home organization, Sasha conversations, and chat history.
 - Row Level Security on every exposed table.
 - The `sasha` Edge Function, which authenticates the signed-in user, reads only that user's household data, calls the OpenAI Responses API, and executes a small allowlist of household actions.
-- Sasha specialist capabilities for groceries, tasks, and reminders, coordinated by Sasha Core.
+- Sasha specialist capabilities for groceries, tasks, reminders, calendar, bill tracking, order tracking, maintenance, laundry, and home organization, coordinated by Sasha Core.
 
 This is the safe first backend foundation. It does **not** yet automate external shopping sites, checkout, payments, or sending email. Those need separate OAuth/API integrations or a controlled browser worker, plus explicit approval gates.
 
@@ -95,4 +95,4 @@ After the migration and deployment:
 - The current frontend has not yet been switched from local demo storage to Supabase Auth/data.
 - No Supabase project is connected or deployed by this commit.
 - No external website OAuth connections or browser automation worker is included yet.
-- Sasha's first tool allowlist can list household data and create tasks, grocery items, and reminders. It cannot buy things, pay bills, send messages, or delete records.
+- Sasha can list household data and create tasks, grocery items, reminders, calendar events, bill records, order-tracking records, maintenance items, laundry jobs, and home-organization notes. Bill and order records are tracking only. Sasha cannot buy things, make payments, send messages, or delete records.
