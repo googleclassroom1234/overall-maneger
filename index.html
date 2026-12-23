@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0d">
+  <meta name="description" content="Homely — a calmer way to manage your home.">
+  <title>Homely — Home, handled.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Homely home"><span class="brand-mark">h</span><span>homely</span></a>
+      <div class="workspace"><span class="workspace-dot"></span><span><b>My household</b><small>Personal space</small></span><span class="chevron">⌄</span></div>
+      <nav class="nav">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-link" data-page="calendar"><span class="nav-icon">▦</span>Calendar</button>
+        <button class="nav-link" data-page="reminders"><span class="nav-icon">◷</span>Reminders <i class="nav-count" id="reminder-count">3</i></button>
+        <p class="nav-label">YOUR HOME</p>
+        <button class="nav-link" data-page="payments"><span class="nav-icon">＄</span>Payments</button>
+        <button class="nav-link" data-page="groceries"><span class="nav-icon">▤</span>Groceries</button>
+        <button class="nav-link" data-page="orders"><span class="nav-icon">□</span>Orders & returns</button>
+        <button class="nav-link" data-page="mail"><span class="nav-icon">✉</span>Mail</button>
+        <button class="nav-link" data-page="maintenance"><span class="nav-icon">⌁</span>Maintenance</button>
+        <button class="nav-link" data-page="laundry"><span class="nav-icon">◌</span>Laundry</button>
+        <button class="nav-link" data-page="tasks"><span class="nav-icon">✓</span>Responsibilities</button>
+        <button class="nav-link" data-page="organization"><span class="nav-icon">▦</span>Organization</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <div class="profile"><div class="avatar">H</div><span><b>Home owner</b><small>Household admin</small></span><span class="more">···</span></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="crumb">My household <span>/</span> <b id="crumb-page">Overview</b></div>
+        <div class="top-actions"><button class="icon-btn" id="search-toggle" aria-label="Search">⌕</button><button class="icon-btn notification" id="top-notifications" aria-label="Notifications">♧<i></i></button><div class="top-avatar">H</div></div>
+      </header>
+      <section class="content" id="page-content">
+        <div class="welcome-row"><div><p class="eyebrow" id="today-label">MONDAY, DECEMBER 22</p><h1>Home, handled<span>.</span></h1><p class="subhead">Here's what's happening around your home.</p></div><button class="primary-btn" id="quick-add"><span>＋</span> Quick add</button></div>
+        <div class="summary-grid">
+          <article class="summary-card"><div class="summary-top"><span>Upcoming payments</span><span class="summary-icon purple">＄</span></div><strong id="payment-total">$842.50</strong><div class="summary-foot"><span class="dot purple-dot"></span> 3 due this week</div></article>
+          <article class="summary-card"><div class="summary-top"><span>Grocery list</span><span class="summary-icon green">▤</span></div><strong id="grocery-total">12 items</strong><div class="summary-foot"><span class="dot green-dot"></span> 4 essentials running low</div></article>
+          <article class="summary-card"><div class="summary-top"><span>Orders in transit</span><span class="summary-icon orange">□</span></div><strong id="order-total">2 packages</strong><div class="summary-foot"><span class="dot orange-dot"></span> 1 return to send</div></article>
+          <article class="summary-card"><div class="summary-top"><span>Open tasks</span><span class="summary-icon blue">✓</span></div><strong id="task-total">5 tasks</strong><div class="summary-foot"><span class="dot blue-dot"></span> 2 need attention</div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel agenda-panel"><div class="panel-heading"><div><h2>Coming up</h2><p>Your next few things to take care of</p></div><button class="text-btn" data-go="calendar">View calendar <span>→</span></button></div><div class="agenda-list" id="agenda-list"></div></section>
+          <section class="panel reminders-panel"><div class="panel-heading"><div><h2>Needs attention</h2><p>A little nudge before you forget</p></div><span class="soft-pill">3 items</span></div><div class="attention-list"><div class="attention-item"><span class="attention-symbol red">!</span><div><b>Internet bill due soon</b><small>Due tomorrow · $79.99</small></div><button class="mini-arrow" data-go="payments">↗</button></div><div class="attention-item"><span class="attention-symbol orange">↩</span><div><b>Return window closing</b><small>Wireless headphones · 2 days left</small></div><button class="mini-arrow" data-go="orders">↗</button></div><div class="attention-item"><span class="attention-symbol green">⌄</span><div><b>Paper towels running low</b><small>Add to your next grocery run</small></div><button class="mini-arrow" data-go="groceries">↗</button></div></div><button class="outline-btn full-btn" data-go="reminders">See all reminders</button></section>
+          <section class="panel tasks-panel"><div class="panel-heading"><div><h2>Household tasks</h2><p>Small things that keep everything running</p></div><button class="text-btn" data-go="tasks">See all <span>→</span></button></div><div class="task-list" id="task-list"></div></section>
+          <section class="panel assistant-panel"><div class="assistant-glow">✳</div><div class="assistant-copy"><span class="eyebrow">YOUR HOME ASSISTANT</span><h2>A little help goes a long way.</h2><p>Ask Homely to organize your week, add a reminder, or help keep track of the little things.</p><button class="assistant-btn" id="assistant-open">Chat with Homely <span>→</span></button></div></section>
+        </div>
+        <footer class="footer"><span>Homely <span class="footer-dot">·</span> A calmer home starts here.</span><span>Made for the everyday.</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="overlay" id="modal-overlay" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div><span class="eyebrow">HOMELY</span><h2 id="modal-title">Quick add</h2></div><button class="close-btn" id="modal-close" aria-label="Close">×</button></div><form id="quick-form"><label for="item-title">What do you want to add?</label><input id="item-title" name="title" placeholder="e.g. Pick up laundry detergent" required maxlength="100"><label for="item-type">Add it to</label><select id="item-type" name="type"><option value="task">Household task</option><option value="grocery">Grocery list</option><option value="reminder">Reminder</option></select><div class="modal-actions"><button type="button" class="outline-btn" id="modal-cancel">Cancel</button><button class="primary-btn" type="submit">Add item <span>→</span></button></div></form></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
