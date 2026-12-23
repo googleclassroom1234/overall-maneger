@@ -1,0 +1,4 @@
+# Browser-safe values only. Replace placeholders when wiring the frontend.
+# These are not secrets, but never place OpenAI or Supabase secret keys here.
+HOMELY_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+HOMELY_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key_here
