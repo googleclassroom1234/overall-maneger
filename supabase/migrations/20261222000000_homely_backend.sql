@@ -342,23 +342,30 @@ using (private.is_household_member(household_id))
 with check (private.is_household_member(household_id));
 create policy "Members manage household mail" on public.household_mail for all to authenticated
 using (private.is_household_member(household_id))
-with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+with check (private.is_household_member(household_id));
 create policy "Members manage maintenance items" on public.maintenance_items for all to authenticated
 using (private.is_household_member(household_id))
-with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+with check (private.is_household_member(household_id));
 create policy "Members manage laundry jobs" on public.laundry_jobs for all to authenticated
 using (private.is_household_member(household_id))
-with check (private.is_household_member(household_id) and created_by = (select auth.uid()));
+with check (private.is_household_member(household_id));
 create policy "Members manage home notes" on public.home_notes for all to authenticated
 using (private.is_household_member(household_id))
 with check (private.is_household_member(household_id));
 
+drop trigger if exists household_events_set_updated_at on public.household_events;
 create trigger household_events_set_updated_at before update on public.household_events for each row execute function public.set_updated_at();
+drop trigger if exists household_bills_set_updated_at on public.household_bills;
 create trigger household_bills_set_updated_at before update on public.household_bills for each row execute function public.set_updated_at();
+drop trigger if exists household_orders_set_updated_at on public.household_orders;
 create trigger household_orders_set_updated_at before update on public.household_orders for each row execute function public.set_updated_at();
+drop trigger if exists household_mail_set_updated_at on public.household_mail;
 create trigger household_mail_set_updated_at before update on public.household_mail for each row execute function public.set_updated_at();
+drop trigger if exists maintenance_items_set_updated_at on public.maintenance_items;
 create trigger maintenance_items_set_updated_at before update on public.maintenance_items for each row execute function public.set_updated_at();
+drop trigger if exists laundry_jobs_set_updated_at on public.laundry_jobs;
 create trigger laundry_jobs_set_updated_at before update on public.laundry_jobs for each row execute function public.set_updated_at();
+drop trigger if exists home_notes_set_updated_at on public.home_notes;
 create trigger home_notes_set_updated_at before update on public.home_notes for each row execute function public.set_updated_at();
 
 grant select, insert, update, delete on public.household_events to authenticated;
